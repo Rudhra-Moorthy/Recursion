@@ -16,7 +16,7 @@ public class TrianglePattern {
 
         if(col < row) {
             triangle2(row, col + 1);
-            System.out.print("*");
+            System.out.print("* ");
         }
         else {
             triangle2(row - 1, 0);
@@ -30,7 +30,7 @@ public class TrianglePattern {
         }
 
         if(col < row) {
-            System.out.print("*");
+            System.out.print("* ");
             triangle(row, col + 1);
         }
         else {

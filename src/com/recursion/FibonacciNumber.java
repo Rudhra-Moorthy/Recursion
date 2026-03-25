@@ -7,10 +7,7 @@ public class FibonacciNumber {
     public static void main(String[] args) {
         Scanner sc  = new Scanner(System.in);
         int n = sc.nextInt();
-        long start = System.currentTimeMillis();
-        System.out.println(n + "th fibonacci number: " + fibonacci(n));
-        long end = System.currentTimeMillis();
-        System.out.println(end - start);
+        System.out.println(n + "th fibonacci number: " + nthFibonacciNumber(n));
         sc.close();
     }
 

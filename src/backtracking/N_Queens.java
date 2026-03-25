@@ -6,8 +6,35 @@ public class N_Queens {
 
         int n = 4;
         boolean[][] board = new boolean[n][n];
-        System.out.println("No. of possible ways to put a queen in a maze: " + queens(board, 0));
+        System.out.println("No. of possible ways to put a queen in a maze: " + NQueens(0, 0, n, board));
 
+    }
+
+
+    // without using loops....
+    static int NQueens(int r, int c, int n, boolean[][] board) {
+
+        if(r == n) {
+            display(board);
+            System.out.println();
+            return 1;
+        }
+
+        if(c == n) {
+            return 0;
+        }
+
+        int count = 0;
+
+        if(isSafe(board, r, c)) {
+            board[r][c] = true;
+            count += NQueens(r + 1, 0, n, board);
+            board[r][c] = false;
+        }
+
+        count +=  NQueens(r, c + 1, n, board);
+
+        return count;
     }
 
 
@@ -18,6 +45,7 @@ public class N_Queens {
             return 1;
         }
         int count = 0;
+
         // Placing the queen and checking for every row and col
         for(int col = 0; col < board.length; col++) {
             // place the queen if it is safe.
